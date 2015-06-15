@@ -1,0 +1,12 @@
+# API
+| Function   | Description                                                                | Parameters (in order)                                                                                                            |
+|------------|----------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------|
+| addTask    | Add (or update) a task to scheduler                                        | Task name. If the name is already assigned to other task, this task will be updated with these data.                             |
+|			 |		| Task arguments. The task must have a json with some arguments to input. If your task not have arguments, your object will be empty. |
+|            |                                                                            | Function to be executed. The function have 2 params: the arguments object, and the callback function.                                                         |
+|            |                                                                            | Cron-string with the frequency of the task executions. Check this link (https://github.com/harrisiirak/cron-parser) for details. |
+|            |                                                                            | Limit date to execute the task (optional).                                                                                       |
+| removeTask | Removes the task scheduler.  The task process will stop in next iteration. | The task name                                                                                                                    |
+| start      | Load tasks previously saved and starts them. It needs to be called once.   | Callback function without parameters                                                                                             |
+| haveTask   | Check if task is present in scheduler                                      | The task name                                                                                                                    |
+| isRunning  | Check if task is running                                                   | The Task name                                                                                                                    |
