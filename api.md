@@ -133,3 +133,48 @@ if(scheduler.isRunning('hello')){
 
 ```
 
+## clean()
+
+Remove all tasks from memory, and buffer
+
+```javascript
+var nts = require('node-task-scheduler');
+
+var scheduler = nts.init({...});
+
+...
+
+scheduler.clean();
+```
+
+## count()
+
+Returns the amount of tasks added.
+
+```javascript
+var nts = require('node-task-scheduler');
+
+var scheduler = nts.init({...});
+
+...
+
+var cnt = scheduler.count();
+console.log("The amount of tasks added and loaded:", cnt);
+```
+
+## listTasks()
+
+Returns an array with the names of loaded and added tasks.
+
+```javascript
+var nts = require('node-task-scheduler');
+
+var scheduler = nts.init({...});
+
+...
+
+var taskNames = scheduler.listTasks();
+taskNames.forEach(function(taskName){
+   console.log("Task added/loaded:", taskName);
+});
+```
